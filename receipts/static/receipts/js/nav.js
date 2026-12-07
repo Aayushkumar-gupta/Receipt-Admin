@@ -5,12 +5,29 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    toggle.addEventListener("click", function () {
-        var open = toggle.getAttribute("aria-expanded") !== "true";
+    function setOpen(open) {
         toggle.setAttribute("aria-expanded", String(open));
         menu.classList.toggle("hidden", !open);
         toggle.querySelector('[data-icon="open"]').classList.toggle("hidden", open);
         toggle.querySelector('[data-icon="close"]').classList.toggle("hidden", !open);
+    }
+
+    toggle.addEventListener("click", function () {
+        setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("click", function (event) {
+        if (toggle.getAttribute("aria-expanded") === "true"
+            && !menu.contains(event.target) && !toggle.contains(event.target)) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+            setOpen(false);
+            toggle.focus();
+        }
     });
 });
 
