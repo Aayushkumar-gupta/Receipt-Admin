@@ -21,7 +21,7 @@ pycairo==1.29.2
 pycparser==3.12
 pyHanko==0.38.1
 pyhanko-certvalidator==0.33.0
-pypdf==7.1.0
+pypdf==7.2.0
 python-bidi==0.6.12
 python-dotenv==1.2.4
 PyYAML==6.0.3
